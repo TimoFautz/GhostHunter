@@ -4,7 +4,7 @@
 
   Schichten von unten nach oben:
     1. <video>   Kamerabild im Vollbild      (js/camera.js)
-    2. <canvas>  Geister und Zeichnung       (js/game.js, später ghost.js)
+    2. <canvas>  Geister und Zeichnung       (js/game.js, js/ghost.js)
     3. .hud      Punkte, Leben, Radar, Debug (js/game.js, später ui.js)
     4. .overlay  Startbildschirm und Fehlermeldungen
 
@@ -54,6 +54,8 @@
         <dt>Bewegung</dt>     <dd id="dbg-motion">–</dd>
         <dt>Kompass</dt>      <dd id="dbg-compass">–</dd>
         <dt>Blickrichtung</dt><dd id="dbg-view">–</dd>
+        <dt>Geister</dt>      <dd id="dbg-ghosts">–</dd>
+        <dt>Nächster Geist</dt><dd id="dbg-nearest">–</dd>
         <dt>α β γ</dt>        <dd id="dbg-raw">–</dd>
         <dt>Beschleunigung</dt><dd id="dbg-accel">–</dd>
         <dt>Eingabe</dt>      <dd id="dbg-source">–</dd>
@@ -63,6 +65,9 @@
     <!-- Radar: wird später von ui.js gezeichnet -->
     <canvas id="radar" class="hud__radar" width="160" height="160" role="img" aria-label="Radar mit Geistern in der Umgebung"></canvas>
   </div>
+
+  <!-- Kurze Meldungen (Fang, Entdeckung, neue Welle); Text setzt js/game.js -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Schicht 4a: Startbildschirm -->
   <section id="start-overlay" class="overlay" aria-labelledby="start-title">
@@ -99,6 +104,7 @@
   <!-- Reihenfolge: Module zuerst, game.js zuletzt, weil es sie benutzt -->
   <script src="js/camera.js" defer></script>
   <script src="js/sensors.js" defer></script>
+  <script src="js/ghost.js" defer></script>
   <script src="js/game.js" defer></script>
 </body>
 </html>
