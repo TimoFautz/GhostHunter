@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  game.html – Spielfläche von „Ghost Hunter AR“
+
+  Schichten von unten nach oben:
+    1. <video>   Kamerabild im Vollbild      (js/camera.js)
+    2. <canvas>  Geister und Zeichnung       (js/game.js, später ghost.js)
+    3. .hud      Punkte, Leben, Radar, Debug (js/game.js, später ui.js)
+    4. .overlay  Startbildschirm und Fehlermeldungen
+
+  Wichtig: Die iOS-Berechtigung für Bewegungssensoren darf nur nach einem Tippen
+  angefragt werden. Deshalb startet alles erst über den Button #start-btn.
+  Es gibt bewusst kein Inline-JavaScript; alle Events werden in js/game.js registriert.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07060f">
+  <title>Ghost Hunter AR – Spiel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="page-game">
+
+  <!-- Schicht 1: Kamera. muted + playsinline sind Pflicht, damit iOS Safari das Video inline abspielt -->
+  <video id="camera" class="game__video" autoplay muted playsinline aria-hidden="true"></video>
+
+  <!-- Schicht 2: Zeichenfläche, Größe setzt js/game.js passend zum Bildschirm -->
+  <canvas id="game-canvas" class="game__canvas" role="img" aria-label="Spielfläche mit Geistern"></canvas>
+
+  <!-- Schicht 3: HUD -->
+  <div class="hud">
+    <header class="hud__top">
+      <a class="hud__back" href="index.html">Menü</a>
+      <p class="hud__stat"><span class="hud__label">Punkte</span><span id="score" class="hud__value">0</span></p>
+      <p class="hud__stat"><span class="hud__label">Leben</span><span id="lives" class="hud__value hud__value--lives">3</span></p>
+    </header>
+
+    <!-- Hinweise, z. B. wenn kein Bewegungssensor vorhanden ist -->
+    <p id="hint" class="hud__hint" role="status" hidden></p>
+
+    <!-- Debugbereich: zeigt Status und Rohwerte der Sensoren -->
+    <details class="debug">
+      <summary>Sensor-Debug</summary>
+      <dl class="debug__list">
+        <dt>Kamera</dt>       <dd id="dbg-camera">nicht gestartet</dd>
+        <dt>Ausrichtung</dt>  <dd id="dbg-orientation">–</dd>
+        <dt>Bewegung</dt>     <dd id="dbg-motion">–</dd>
+        <dt>Kompass</dt>      <dd id="dbg-compass">–</dd>
+        <dt>Blickrichtung</dt><dd id="dbg-view">–</dd>
+        <dt>α β γ</dt>        <dd id="dbg-raw">–</dd>
+        <dt>Beschleunigung</dt><dd id="dbg-accel">–</dd>
+        <dt>Eingabe</dt>      <dd id="dbg-source">–</dd>
+      </dl>
+    </details>
+
+    <!-- Radar: wird später von ui.js gezeichnet -->
+    <canvas id="radar" class="hud__radar" width="160" height="160" role="img" aria-label="Radar mit Geistern in der Umgebung"></canvas>
+  </div>
+
+  <!-- Schicht 4a: Startbildschirm -->
+  <section id="start-overlay" class="overlay" aria-labelledby="start-title">
+    <div class="overlay__card">
+      <h1 id="start-title" class="overlay__title">Bereit zur Jagd?</h1>
+      <p class="overlay__text">Gleich fragt dein Browser nach Kamera und Bewegungssensor. Beides wird nur lokal auf deinem Gerät genutzt.</p>
+      <div class="overlay__actions">
+        <button id="start-btn" class="btn btn--primary" type="button">Kamera und Sensoren starten</button>
+        <a class="btn btn--ghost" href="index.html">Zurück zum Menü</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schicht 4b: Fehlermeldung (Text setzt js/game.js) -->
+  <section id="error-overlay" class="overlay" role="alertdialog" aria-labelledby="error-title" aria-describedby="error-text" hidden>
+    <div class="overlay__card">
+      <h2 id="error-title" class="overlay__title">Das hat nicht geklappt</h2>
+      <p id="error-text" class="overlay__text"></p>
+      <div class="overlay__actions">
+        <button id="retry-btn" class="btn btn--primary" type="button">Erneut versuchen</button>
+        <a class="btn btn--ghost" href="index.html">Zurück zum Menü</a>
+      </div>
+    </div>
+  </section>
+
+  <noscript>
+    <section class="overlay"><div class="overlay__card">
+      <h1 class="overlay__title">JavaScript erforderlich</h1>
+      <p class="overlay__text">Ghost Hunter AR braucht JavaScript für Kamera, Sensoren und Spiel.</p>
+      <a class="btn btn--ghost" href="index.html">Zurück zum Menü</a>
+    </div></section>
+  </noscript>
+
+  <!-- Reihenfolge: Module zuerst, game.js zuletzt, weil es sie benutzt -->
+  <script src="js/camera.js" defer></script>
+  <script src="js/sensors.js" defer></script>
+  <script src="js/game.js" defer></script>
+</body>
+</html>

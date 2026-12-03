@@ -128,3 +128,53 @@
   .hud__value { font-size: 1.25rem; }
   .hud__radar { width: 5.5rem; }
 }
+
+/* ==========================================================================
+   Ergänzungen für game.html: Zurück-Button, Debugbereich, Overlay-Aktionen
+   ========================================================================== */
+
+/* Zurück zum Menü: gleiche Optik wie .hud__stat, aber anklickbar */
+.hud__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;                 /* ≥ 44 px Touch-Ziel */
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: rgb(7 6 15 / 0.7);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Hinweise erscheinen oben unter der Leiste, damit sie Radar und Debug nicht verdecken */
+.hud__hint { top: calc(4.5rem + var(--safe-top)); bottom: auto; }
+
+/* Debugbereich: unten links, klappt nach oben auf */
+.debug {
+  position: absolute;
+  left: calc(var(--space-2) + var(--safe-left));
+  bottom: calc(var(--space-2) + var(--safe-bottom));
+  max-width: min(19rem, 58vw);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: rgb(7 6 15 / 0.82);
+  font-size: 0.75rem;
+  pointer-events: auto;
+}
+.debug summary { padding: 0.6rem 0.75rem; cursor: pointer; color: var(--muted); font-family: var(--font-body); }
+.debug__list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+  padding: 0 0.75rem 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.debug__list dt { color: var(--muted); }
+.debug__list dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Buttons im Overlay untereinander */
+.overlay__actions { display: grid; gap: var(--space-1); }
