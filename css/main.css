@@ -1,0 +1,157 @@
+/* ==========================================================================
+   main.css – Gemeinsame Basis für alle Seiten
+   Inhalt: 1. Design-Tokens  2. Reset  3. Typografie  4. Buttons
+           5. Bausteine (Panel, Hinweis)  6. Footer  7. Reduced Motion
+   Mobile First: Basiswerte gelten für Smartphones, Media Queries erweitern.
+   ========================================================================== */
+
+/* 1. Design-Tokens ------------------------------------------------------- */
+:root {
+  /* Farben: tiefes Violett-Schwarz mit zwei Neonakzenten */
+  --bg-0: #07060f;
+  --bg-1: #120f24;
+  --surface: #1a1633;
+  --line: #2e2859;
+  --text: #ece9ff;
+  --muted: #9a94c9;
+  --neon-mint: #3dffc0;    /* Ektoplasma: Hauptakzent, Aktionen */
+  --neon-violet: #a66bff;  /* Sekundärakzent */
+  --neon-pink: #ff4fa3;    /* Warnung, seltene Geister */
+
+  /* Schrift */
+  --font-display: "Chakra Petch", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Typografie-Skala (fluid) */
+  --fs-0: 1rem;
+  --fs-1: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+  --fs-2: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  --fs-3: clamp(2.5rem, 1.6rem + 4.5vw, 4.5rem);
+
+  /* Abstände und Radien */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --radius-s: 0.5rem;
+  --radius-l: 1.25rem;
+
+  /* Notch-sichere Abstände (0 auf Geräten ohne Notch) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* 2. Reset --------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body, h1, h2, p, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+img, canvas, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--fs-0);
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg-0);
+  /* Tippen soll keine Textmarkierung oder Zoom-Verzögerung auslösen */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+a { color: var(--neon-mint); }
+
+/* Sichtbarer Tastaturfokus für alle interaktiven Elemente */
+:focus-visible {
+  outline: 3px solid var(--neon-mint);
+  outline-offset: 3px;
+}
+
+/* 3. Typografie ---------------------------------------------------------- */
+h1, h2, summary { font-family: var(--font-display); line-height: 1.1; }
+
+/* 4. Buttons ------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;              /* ≥ 44 px Touch-Ziel */
+  padding: 0 var(--space-3);
+  border: 2px solid transparent;
+  border-radius: var(--radius-l);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-1);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn--primary {
+  color: var(--bg-0);
+  background: var(--neon-mint);
+  box-shadow: 0 0 24px rgb(61 255 192 / 0.45);
+}
+.btn--primary:hover { box-shadow: 0 0 36px rgb(61 255 192 / 0.7); }
+
+.btn--ghost {
+  color: var(--text);
+  border-color: var(--line);
+  background: transparent;
+}
+.btn--ghost:hover { border-color: var(--neon-violet); }
+
+/* Textähnlicher Button für Nebenaktionen */
+.link-btn {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-btn:hover { color: var(--text); }
+
+/* 5. Bausteine ----------------------------------------------------------- */
+.panel {
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+.panel__title { font-size: var(--fs-1); margin-bottom: var(--space-2); }
+
+.notice {
+  padding: var(--space-2);
+  border-left: 4px solid var(--neon-pink);
+  border-radius: var(--radius-s);
+  background: rgb(255 79 163 / 0.1);
+}
+.notice[hidden] { display: none; }
+
+.hint { margin-top: var(--space-2); color: var(--muted); font-size: 0.9rem; }
+
+/* 6. Footer -------------------------------------------------------------- */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  justify-content: center;
+  padding: var(--space-3) var(--space-2) calc(var(--space-3) + var(--safe-bottom));
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* 7. Reduzierte Bewegung respektieren ------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
